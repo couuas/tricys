@@ -534,6 +534,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../guides/migration_v1_to_v2.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    从 1.0 升级到 2.0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
     
@@ -548,10 +576,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
         
           
-          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
             
   
   
@@ -569,8 +597,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_2">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -636,10 +664,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4" >
         
           
-          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_2_4" id="__nav_2_4_label" tabindex="0">
             
   
   
@@ -657,8 +685,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_3">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -864,10 +892,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
         
           
-          <label class="md-nav__link" for="__nav_2_4" id="__nav_2_4_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
             
   
   
@@ -885,8 +913,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_4">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1844,7 +1872,7 @@
   <span class="md-ellipsis">
     
   
-    tricys.handlers
+    协同处理器 (Handlers)
   
 
     
@@ -2252,7 +2280,7 @@
 <li><strong>计算方法</strong>: <code>bisection_search</code> (在 <code>tricys.simulation.simulation_analysis</code> 中实现)</li>
 <li><strong>物理意义</strong>: 在许多设计研究中，我们关心的不是在固定的氚增殖比（Tritium Breeding Ratio, TBR）下系统的性能如何，而是反过来：<strong>为了达到某个特定的工程目标（例如，倍增时间小于10年），我们所需要的最低TBR是多少？</strong></li>
 <li><strong>约束求解任务</strong>。<ul>
-<li>当您在 <code>dependent_variables</code> 中包含它时，<code>tricys</code> 会启用一个优化算法（如<a href="../../guides/tricys_analysis/multi_parameter_sensitivity_analysis.html#2-高级用法目标寻求分析">二分查找</a> <code>bisection_search</code>）。</li>
+<li>当您在 <code>dependent_variables</code> 中包含它时，<code>tricys</code> 会启用一个优化算法（如<a href="../../guides/tricys_analysis/multi_parameter_sensitivity_analysis.html#2">二分查找</a> <code>bisection_search</code>）。</li>
 <li>该算法会以 <code>parameter_to_optimize</code>（通常是模型中的 <code>TBR</code> 参数）为变量，在给定的 <code>search_range</code> 内反复迭代运行仿真。</li>
 <li>在每次迭代中，它会检查关键性能指标（例如 <code>Doubling_Time</code>）是否满足预设的约束条件（例如小于某个 <code>metric_max_value</code>）。</li>
 <li>最终，算法会收敛并输出满足约束条件的<strong>最小TBR值</strong>。</li>

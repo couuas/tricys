@@ -537,6 +537,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../migration_v1_to_v2.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upgrading from 1.0 to 2.0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
     
@@ -554,10 +582,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
         
           
-          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="">
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="">
             
   
   
@@ -575,8 +603,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_2">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -647,10 +675,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4" checked>
         
           
-          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="">
+          <label class="md-nav__link" for="__nav_2_4" id="__nav_2_4_label" tabindex="">
             
   
   
@@ -668,8 +696,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_2_3">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_4">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1064,10 +1092,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
         
           
-          <label class="md-nav__link" for="__nav_2_4" id="__nav_2_4_label" tabindex="">
+          <label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="">
             
   
   
@@ -1085,8 +1113,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_4">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1944,7 +1972,7 @@
   <span class="md-ellipsis">
     
   
-    tricys.handlers
+    协同处理器 (Handlers)
   
 
     
@@ -2453,6 +2481,7 @@
 <ul>
 <li>when neither <code>TIME_UNIT</code> nor <code>TIME_CONVERSION</code> is declared, the FOC time unit defaults to seconds and no conversion is applied</li>
 <li><code>TIME_UNIT hour</code>: only declares that durations in the current FOC file are written in hours; it does not trigger conversion by itself</li>
+<li>the <strong>effective</strong> time base of a FOC (after any <code>TIME_CONVERSION</code>) must be <strong>seconds</strong>, because the CFEDR family models advance Modelica's <code>time</code> in seconds; a FOC whose effective base is hours/days/years (or a bare numeric factor) triggers a warning and would run at the wrong speed</li>
 <li><code>TIME_CONVERSION NONE</code>: applies no extra time conversion and uses the written FOC time values directly</li>
 <li><code>TIME_CONVERSION 3600</code>: multiplies all subsequent durations by <code>3600</code></li>
 <li><code>TIME_CONVERSION second_to_hour</code>: converts FOC time values written in seconds into hours for a model that uses hours internally; reverse named conversions such as <code>hour_to_second</code> are also supported</li>
@@ -2470,10 +2499,15 @@
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>TIME_CONVERSION hour_to_second
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>PULSE 1500 0.9 0.1 300
 </code></pre></div>
-<p>Example 1b: the FOC is written in hours but only declares the unit without converting</p>
+<p>Example 1b: the FOC is written in hours but only declares the unit without converting — <strong>wrong for the seconds-based models</strong></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>TIME_UNIT hour
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>PULSE 1500 0.9 0.1 300
 </code></pre></div>
+<p><code>TIME_UNIT</code> declares the unit but does <strong>not</strong> convert. The CFEDR family models advance
+Modelica's built-in <code>time</code> in <strong>seconds</strong>, so a schedule left in hours would run roughly
+3600× too fast. TRICYS emits a warning when a FOC's effective time base is not seconds;
+add <code>TIME_CONVERSION hour_to_second</code> (Example 1) to fix it. Use bare-<code>TIME_UNIT</code> form
+only when the durations you write are already in the model's time base (seconds).</p>
 <p>Example 2: the FOC is written in seconds while the model uses hours internally</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>TIME_CONVERSION second_to_hour
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>PULSE 1500 7200 3600 1

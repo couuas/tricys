@@ -539,6 +539,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../migration_v1_to_v2.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    从 1.0 升级到 2.0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
     
@@ -556,10 +584,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
         
           
-          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="">
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="">
             
   
   
@@ -577,8 +605,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_2">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -649,10 +677,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4" checked>
         
           
-          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="">
+          <label class="md-nav__link" for="__nav_2_4" id="__nav_2_4_label" tabindex="">
             
   
   
@@ -670,8 +698,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_2_3">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_4">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -848,6 +876,17 @@
     <span class="md-ellipsis">
       
         step_size (浮点数, 必填)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#time_base" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        time_base (字符串, 可选)
       
     </span>
   </a>
@@ -1222,10 +1261,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
         
           
-          <label class="md-nav__link" for="__nav_2_4" id="__nav_2_4_label" tabindex="">
+          <label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="">
             
   
   
@@ -1243,8 +1282,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_4">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2102,7 +2141,7 @@
   <span class="md-ellipsis">
     
   
-    tricys.handlers
+    协同处理器 (Handlers)
   
 
     
@@ -2509,6 +2548,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#time_base" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        time_base (字符串, 可选)
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2794,16 +2844,25 @@
 </div>
 <h4 id="stop_time"><code>stop_time</code> (浮点数, 必填)<a class="headerlink" href="#stop_time" title="Permanent link">&para;</a></h4>
 <ul>
-<li><strong>描述</strong>: 仿真的总时长（单位：秒）。仿真将从 <code>0</code> 时刻运行到 <code>stop_time</code>。</li>
+<li><strong>描述</strong>: 仿真的总时长。仿真将从 <code>0</code> 时刻运行到 <code>stop_time</code>。</li>
 <li><strong>单位</strong>: 小时</li>
 </ul>
 <h4 id="step_size"><code>step_size</code> (浮点数, 必填)<a class="headerlink" href="#step_size" title="Permanent link">&para;</a></h4>
 <ul>
-<li><strong>描述</strong>: 仿真的时间步长（单位：秒）。这也是结果输出的时间间隔。</li>
+<li><strong>描述</strong>: 仿真的时间步长。这也是结果输出的时间间隔。</li>
 <li><strong>权衡</strong>: </li>
 <li>较小的步长：精度更高，但仿真时间更长，输出文件更大</li>
 <li>较大的步长：速度更快，但可能丢失快速变化的细节</li>
 </ul>
+<h4 id="time_base"><code>time_base</code> (字符串, 可选)<a class="headerlink" href="#time_base" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>描述</strong>: 模型的时间基准——模型如何对 Modelica 内置变量 <code>time</code> 积分。</li>
+<li><strong>默认值</strong>: <code>"second"</code></li>
+<li><strong>取值</strong>:</li>
+<li><code>"second"</code>：模型为<strong>秒基准</strong>（如 CFEDR 系列，方程已除以 <code>3600</code>）。框架会把以小时书写的 <code>stop_time</code> / <code>step_size</code> 乘以 <code>3600</code> 后再交给 OMC。</li>
+<li><code>"hour"</code>：旧的<strong>小时基准</strong>模型把 <code>time</code> 当作小时读取，数值原样传递、不做换算。</li>
+</ul>
+<p>两种情况下列 <code>stop_time</code> / <code>step_size</code> 均以<strong>小时</strong>书写。仅当模型是秒基准迁移之前编写的旧模型时才使用 <code>"hour"</code>。自带示例模型提供了配套的 <code>time_scale</code> 参数（小时基准为 <code>1</code>，秒基准为 <code>3600</code>），因此同一份模型源码可用两种基准运行并相互校验——见 <code>test/core/test_time_base_crosscheck.py</code>（它通过 OMC 把 <code>tricys/example/example_data/example_model_single/example_model.mo</code> 分别按两种基准运行，并断言两条轨迹一致）。</p>
 <hr />
 <h2 id="3">3. 默认配置项<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
 <p>除了上述必填项，TRICYS 还提供了一系列可选配置，它们拥有合理的默认值。不设置这些选项时，系统将自动使用以下默认行为：</p>
@@ -2924,8 +2983,8 @@
 <a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="w">    </span><span class="nt">"simulation"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="w">        </span><span class="nt">"model_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"YourModel.Name"</span><span class="p">,</span>
 <a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="w">        </span><span class="nt">"variableFilter"</span><span class="p">:</span><span class="w"> </span><span class="s2">"time|key_var1|key_var2"</span><span class="p">,</span>
-<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="w">        </span><span class="nt">"stop_time"</span><span class="p">:</span><span class="w"> </span><span class="mf">86400.0</span><span class="p">,</span>
-<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="w">        </span><span class="nt">"step_size"</span><span class="p">:</span><span class="w"> </span><span class="mf">10.0</span><span class="p">,</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="w">        </span><span class="nt">"stop_time"</span><span class="p">:</span><span class="w"> </span><span class="mf">24.0</span><span class="p">,</span>
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="w">        </span><span class="nt">"step_size"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.5</span><span class="p">,</span>
 <a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="w">        </span><span class="nt">"keep_temp_files"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
 <a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="w">    </span><span class="p">},</span>
 <a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a><span class="w">    </span><span class="nt">"logging"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
